@@ -12,6 +12,7 @@ This example project includes:
 - Foundry-compatible Solidity unit tests.
 - TypeScript integration tests using [`node:test`](nodejs.org/api/test.html), the new Node.js native test runner, and [`viem`](https://viem.sh/).
 - Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+- **Structured logging** with `loglevel` (frontend) and `winston` (backend) for better debugging and development experience.
 
 ## Usage
 
@@ -55,3 +56,40 @@ After setting the variable, you can run the deployment with the Sepolia network:
 ```shell
 npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
 ```
+
+## Logging
+
+This project includes structured logging for both frontend and backend code:
+
+### Frontend Logging (React/Vite)
+
+The frontend uses `loglevel` with prefix formatting for browser-based logging.
+
+To run the frontend with debug logging enabled:
+
+```shell
+cd frontend
+npm run dev:debug
+```
+
+By default, the frontend uses `info` level logging in production and `debug` level in development mode.
+
+### Backend Logging (Hardhat Scripts)
+
+The backend uses `winston` for Node.js-based structured logging with support for log grouping and indentation.
+
+To run backend scripts with debug logging enabled:
+
+```shell
+npm run script:debug scripts/send-op-tx.ts
+```
+
+### Log Levels
+
+Both logging systems support the following log levels (from most to least verbose):
+- `debug` - Detailed diagnostic information
+- `info` - General informational messages
+- `warn` - Warning messages for potentially harmful situations
+- `error` - Error messages for serious problems
+
+For more detailed information about the logging infrastructure, usage examples, and best practices, see [docs/LOGGING.md](docs/LOGGING.md).
