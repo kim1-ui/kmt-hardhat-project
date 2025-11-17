@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "script:debug": "NODE_ENV=development npx hardhat run"
+  },
   "devDependencies": {
     "@nomicfoundation/hardhat-ignition": "^3.0.3",
     "@nomicfoundation/hardhat-ignition-viem": "^3.0.3",
