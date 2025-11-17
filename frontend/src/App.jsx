@@ -1,10 +1,23 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
+import logger, { logGroup } from './utils/logger.js'
 
 function App() {
   const [count, setCount] = useState(0)
+
+  // Log when component mounts
+  useEffect(() => {
+    logger.info('App component mounted')
+  }, [])
+
+  // Log when count changes
+  useEffect(() => {
+    if (count > 0) {
+      logger.debug(`Count changed to: ${count}`)
+    }
+  }, [count])
 
   return (
     <>
@@ -18,7 +31,18 @@ function App() {
       </div>
       <h1>Vite + React</h1>
       <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
+        <button onClick={() => {
+          const oldCount = count;
+          const newCount = count + 1;
+
+          logGroup('Counter interaction', () => {
+            logger.info(`Button clicked`);
+            logger.debug(`Previous count: ${oldCount}`);
+            logger.debug(`New count: ${newCount}`);
+          });
+
+          setCount(newCount);
+        }}>
           count is {count}
         </button>
         <p>
